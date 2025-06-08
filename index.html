@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ALEX_DEVELOPER.exe | 8-Bit Arcade Portfolio</title>
+    <meta name="description" content="Retro 8-bit themed developer portfolio showcasing modern web development skills">
+    <meta name="keywords" content="developer, portfolio, 8-bit, retro, web development, arcade">
+    
+    <!-- Preconnect for performance -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    
+    <!-- Press Start 2P Font for authentic 8-bit feel -->
+    <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
+    
+    <!-- External CSS -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Loading Screen -->
+    <div id="loading-screen" class="loading-screen">
+        <div class="loading-content">
+            <div class="loading-pixel"></div>
+            <p class="loading-text">LOADING PORTFOLIO.EXE</p>
+            <div class="loading-bar">
+                <div class="loading-progress"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Particle System Background -->
+    <div id="particle-canvas"></div>
+    
+    <!-- Custom Cursor Trail -->
+    <div id="cursor-trail"></div>
+
+    <!-- Floating Elements -->
+    <div class="floating-elements"></div>
+
+    <!-- Abstract Geometric Background -->
+    <div class="geometric-bg">
+        <div class="geo-shape geo-triangle"></div>
+        <div class="geo-shape geo-square"></div>
+        <div class="geo-shape geo-circle"></div>
+        <div class="geo-shape geo-hexagon"></div>
+    </div>
+
+    <div class="container">
+        <!-- Header Section -->
+        <header class="header fade-in">
+            <h1 class="name-title glitch-text" data-text="ALEX_DEVELOPER">
+                ALEX_DEVELOPER
+            </h1>
+            
+            <p class="subtitle typing-text">
+                { FULL-STACK PIXEL WIZARD }
+            </p>
+            
+            <p class="intro-text">
+                ▲ CRAFTING DIGITAL ADVENTURES WITH 8-BIT PRECISION ▲<br>
+                ► Ready to level up your next project? ◄<br>
+                ♦ Modern tech meets retro aesthetics ♦
+            </p>
+            
+            <div class="stats-bar">
+                <div class="stat-item">
+                    <span class="stat-label">XP_POINTS:</span>
+                    <span class="stat-value" data-count="25000">0</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-label">PROJECTS:</span>
+                    <span class="stat-value" data-count="150">0</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-label">COFFEE_CUPS:</span>
+                    <span class="stat-value" data-count="10000">0</span>
+                </div>
+            </div>
+            
+            <nav class="nav">
+                <a href="#about" class="nav-button">
+                    <span class="button-icon">🎮</span>
+                    ABOUT
+                </a>
+                <a href="#skills" class="nav-button">
+                    <span class="button-icon">⚡</span>
+                    SKILLS
+                </a>
+                <a href="#projects" class="nav-button">
+                    <span class="button-icon">🏆</span>
+                    PROJECTS
+                </a>
+                <a href="#contact" class="nav-button">
+                    <span class="button-icon">📡</span>
+                    CONTACT
+                </a>
+            </nav>
+        </header>
+
+        <!-- About Section -->
+        <section id="about" class="section fade-in">
+            <h2 class="section-title">ABOUT_ME.EXE</h2>
+            <div class="about-content">
+                <div>
+                    <p style="font-size: 0.85rem; line-height: 2.2; margin-bottom: 32px; color: var(--pixel-white);">
+                        ► HELLO_WORLD! I'm a passionate developer who treats code like digital art.<br><br>
+                        ► With 5+ years in the pixel realm, I craft applications that blend retro charm with cutting-edge tech.<br><br>
+                        ► When not debugging, you'll find me exploring new frameworks or playing classic arcade games for inspiration.
+                    </p>
+                    
+                    <div style="margin-top: 40px; padding: 24px; background: var(--dark-gray); border: 4px solid var(--pixel-green); box-shadow: 0 0 16px var(--glow-green);">
+                        <div style="color: var(--pixel-green); font-size: 0.8rem; margin-bottom: 16px;">
+                            >> STATUS: AVAILABLE FOR ADVENTURES
+                        </div>
+                        <div style="color: var(--pixel-cyan); font-size: 0.7rem; margin-bottom: 16px;">
+                            >> LOCATION: REMOTE / SAN_FRANCISCO
+                        </div>
+                        <div style="color: var(--pixel-yellow); font-size: 0.7rem;">
+                            >> LEVEL: SENIOR_DEVELOPER
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="avatar-container">
+                    <div class="avatar"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Skills Section -->
+        <section id="skills" class="section fade-in">
+            <h2 class="section-title">SKILL_TREE.JSON</h2>
+            <div class="skills-grid">
+                <div class="skill-card">
+                    <span class="skill-icon">⚛️</span>
+                    <div class="skill-name">REACT.JS</div>
+                    <div class="skill-level">
+                        <div class="skill-progress" style="width: 92%;"></div>
+                    </div>
+                </div>
+                
+                <div class="skill-card">
+                    <span class="skill-icon">📘</span>
+                    <div class="skill-name">TYPESCRIPT</div>
+                    <div class="skill-level">
+                        <div class="skill-progress" style="width: 88%;"></div>
+                    </div>
+                </div>
+                
+                <div class="skill-card">
+                    <span class="skill-icon">🟩</span>
+                    <div class="skill-name">NODE.JS</div>
+                    <div class="skill-level">
+                        <div class="skill-progress" style="width: 85%;"></div>
+                    </div>
+                </div>
+                
+                <div class="skill-card">
+                    <span class="skill-icon">🐍</span>
+                    <div class="skill-name">PYTHON</div>
+                    <div class="skill-level">
+                        <div class="skill-progress" style="width: 82%;"></div>
+                    </div>
+                </div>
+                
+                <div class="skill-card">
+                    <span class="skill-icon">🎨</span>
+                    <div class="skill-name">CSS/SASS</div>
+                    <div class="skill-level">
+                        <div class="skill-progress" style="width: 95%;"></div>
+                    </div>
+                </div>
+                
+                <div class="skill-card">
+                    <span class="skill-icon">☁️</span>
+                    <div class="skill-name">AWS_CLOUD</div>
+                    <div class="skill-level">
+                        <div class="skill-progress" style="width: 78%;"></div>
+                    </div>
+                </div>
+                
+                <div class="skill-card">
+                    <span class="skill-icon">🗄️</span>
+                    <div class="skill-name">POSTGRESQL</div>
+                    <div class="skill-level">
+                        <div class="skill-progress" style="width: 86%;"></div>
+                    </div>
+                </div>
+                
+                <div class="skill-card">
+                    <span class="skill-icon">🐳</span>
+                    <div class="skill-name">DOCKER</div>
+                    <div class="skill-level">
+                        <div class="skill-progress" style="width: 80%;"></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Projects Section -->
+        <section id="projects" class="section fade-in">
+            <h2 class="section-title">PROJECT_SHOWCASE.DIR</h2>
+            <div class="projects-grid">
+                <div class="project-card">
+                    <h3 class="project-title">🎮 RETRO_GAME_HUB</h3>
+                    <p class="project-description">
+                        Full-stack gaming platform featuring classic arcade games, user authentication, 
+                        high scores, and real-time multiplayer functionality. Modern tech with authentic 8-bit vibes.
+                    </p>
+                    <div class="project-tech">
+                        <span class="tech-tag">REACT</span>
+                        <span class="tech-tag">SOCKET.IO</span>
+                        <span class="tech-tag">NODE.JS</span>
+                        <span class="tech-tag">MONGODB</span>
+                        <span class="tech-tag">CANVAS</span>
+                    </div>
+                    <div class="project-links">
+                        <a href="#" class="project-link">DEMO</a>
+                        <a href="#" class="project-link">CODE</a>
+                    </div>
+                </div>
+                
+                <div class="project-card">
+                    <h3 class="project-title">📊 PIXEL_ANALYTICS</h3>
+                    <p class="project-description">
+                        Interactive analytics dashboard with real-time data visualization, custom pixel-art 
+                        charts, and retro-themed UI components. Responsive design with modern accessibility.
+                    </p>
+                    <div class="project-tech">
+                        <span class="tech-tag">NEXT.JS</span>
+                        <span class="tech-tag">D3.JS</span>
+                        <span class="tech-tag">TYPESCRIPT</span>
+                        <span class="tech-tag">POSTGRESQL</span>
+                        <span class="tech-tag">VERCEL</span>
+                    </div>
+                    <div class="project-links">
+                        <a href="#" class="project-link">DEMO</a>
+                        <a href="#" class="project-link">CODE</a>
+                    </div>
+                </div>
+                
+                <div class="project-card">
+                    <h3 class="project-title">🤖 AI_CHATBOT.PY</h3>
+                    <p class="project-description">
+                        Intelligent chatbot with natural language processing and 8-bit personality. 
+                        Deployed as microservice with Docker and comprehensive CI/CD pipeline.
+                    </p>
+                    <div class="project-tech">
+                        <span class="tech-tag">PYTHON</span>
+                        <span class="tech-tag">TENSORFLOW</span>
+                        <span class="tech-tag">FASTAPI</span>
+                        <span class="tech-tag">DOCKER</span>
+                        <span class="tech-tag">AWS</span>
+                    </div>
+                    <div class="project-links">
+                        <a href="#" class="project-link">DEMO</a>
+                        <a href="#" class="project-link">CODE</a>
+                    </div>
+                </div>
+
+                <div class="project-card">
+                    <h3 class="project-title">🛒 COMMERCE_ENGINE</h3>
+                    <p class="project-description">
+                        Modern e-commerce platform with real-time inventory, payment processing, 
+                        and pixel-perfect admin dashboard. Optimized for performance across all devices.
+                    </p>
+                    <div class="project-tech">
+                        <span class="tech-tag">VUE.JS</span>
+                        <span class="tech-tag">STRIPE</span>
+                        <span class="tech-tag">EXPRESS</span>
+                        <span class="tech-tag">REDIS</span>
+                        <span class="tech-tag">NGINX</span>
+                    </div>
+                    <div class="project-links">
+                        <a href="#" class="project-link">DEMO</a>
+                        <a href="#" class="project-link">CODE</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Contact Section -->
+        <section id="contact" class="section fade-in">
+            <h2 class="section-title">CONTACT_FORM.PHP</h2>
+            <p style="font-size: 0.85rem; margin-bottom: 40px; text-align: center; color: var(--pixel-white); line-height: 2;">
+                ► Ready to start your next digital adventure? ◄<br>
+                ♦ Drop me a message and let's create something amazing! ♦
+            </p>
+            
+            <form class="contact-form">
+                <div class="form-group">
+                    <label class="form-label" for="name">PLAYER_NAME:</label>
+                    <input type="text" id="name" class="form-input" placeholder="Enter your name..." required>
+                </div>
+                
+                <div class="form-group">
+                    <label class="form-label" for="email">EMAIL_ADDRESS:</label>
+                    <input type="email" id="email" class="form-input" placeholder="player@example.com" required>
+                </div>
+                
+                <div class="form-group">
+                    <label class="form-label" for="project">PROJECT_TYPE:</label>
+                    <select id="project" class="form-input">
+                        <option>WEB_APPLICATION</option>
+                        <option>MOBILE_APP</option>
+                        <option>E_COMMERCE_SITE</option>
+                        <option>API_DEVELOPMENT</option>
+                        <option>UI_UX_DESIGN</option>
+                        <option>CUSTOM_SOLUTION</option>
+                        <option>JUST_SAYING_HI</option>
+                    </select>
+                </div>
+                
+                <div class="form-group">
+                    <label class="form-label" for="message">MESSAGE_CONTENT:</label>
+                    <textarea id="message" class="form-textarea" rows="6" 
+                              placeholder="Tell me about your awesome project idea..." required></textarea>
+                </div>
+                
+                <button type="submit" class="submit-button">SEND_MESSAGE()</button>
+            </form>
+        </section>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="social-links">
+            <a href="mailto:alex@example.com" class="social-link" title="Email">📧</a>
+            <a href="https://linkedin.com/in/alexdev" class="social-link" title="LinkedIn">💼</a>
+            <a href="https://github.com/alexdev" class="social-link" title="GitHub">🐙</a>
+            <a href="https://twitter.com/alexdev" class="social-link" title="Twitter">🐦</a>
+            <a href="https://codepen.io/alexdev" class="social-link" title="CodePen">✏️</a>
+        </div>
+        
+        <div style="margin-bottom: 24px;">
+            <p style="font-size: 0.8rem; margin-bottom: 16px; color: var(--pixel-green);">
+                © 2025 ALEX_DEVELOPER - CRAFTED WITH ❤️ AND LOTS OF ☕
+            </p>
+            <p style="font-size: 0.7rem; color: var(--pixel-cyan); margin-bottom: 16px;">
+                BUILT WITH VANILLA HTML, CSS & JAVASCRIPT
+            </p>
+            <p style="font-size: 0.6rem; color: var(--pixel-yellow);">
+                >> GAME_OVER? PRESS F5 TO CONTINUE...
+            </p>
+        </div>
+        
+        <div style="border-top: 2px solid var(--pixel-green); padding-top: 16px;">
+            <p style="font-size: 0.6rem; color: var(--pixel-white); opacity: 0.7;">
+                ▲ ► ▼ ◄ [SELECT] [START] ▲ ► ▼ ◄
+            </p>
+        </div>
+    </footer>
+
+    <!-- External JavaScript -->
+    <script src="script.js"></script>
+</body>
+</html>
