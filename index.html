@@ -3,356 +3,182 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>ALEX_DEVELOPER.exe | 8-Bit Arcade Portfolio</title>
-    <meta name="description" content="Retro 8-bit themed developer portfolio showcasing modern web development skills">
-    <meta name="keywords" content="developer, portfolio, 8-bit, retro, web development, arcade">
-    
-    <!-- Preconnect for performance -->
+
+    <!--
+        SEO & link previews: these are read by search engines and social sites
+        before any JavaScript runs, so update them here as well as in data.js.
+    -->
+    <title>Ram Sharma — Game Developer</title>
+    <meta name="description" content="Ram Sharma is a game developer crafting tight gameplay, juicy game feel and pixel-perfect worlds in Unity, Godot and Unreal.">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Ram Sharma — Game Developer">
+    <meta property="og:description" content="Ram Sharma is a game developer crafting tight gameplay, juicy game feel and pixel-perfect worlds in Unity, Godot and Unreal.">
+    <!-- <meta property="og:image" content="https://your-site.com/preview.png"> -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="theme-color" content="#0b0c10">
+    <meta name="color-scheme" content="dark">
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 8 8' shape-rendering='crispEdges'%3E%3Crect width='8' height='8' fill='%230b0c10'/%3E%3Cpath fill='%234dff88' d='M2 1h4v1H2zM1 2h1v4H1zM6 2h1v4H6zM2 6h4v1H2zM3 3h2v2H3z'/%3E%3C/svg%3E">
+
+    <!-- Fonts: pixel display font + readable mono body font -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    
-    <!-- Press Start 2P Font for authentic 8-bit feel -->
-    <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
-    
-    <!-- External CSS -->
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Press+Start+2P&display=swap" rel="stylesheet">
+
     <link rel="stylesheet" href="style.css">
+
+    <!-- Lets CSS know JS is running (enables scroll-reveal without hiding content if JS fails) -->
+    <script>document.documentElement.classList.add('js');</script>
 </head>
 <body>
-    <!-- Loading Screen -->
-    <div id="loading-screen" class="loading-screen">
-        <div class="loading-content">
-            <div class="loading-pixel"></div>
-            <p class="loading-text">LOADING PORTFOLIO.EXE</p>
-            <div class="loading-bar">
-                <div class="loading-progress"></div>
+    <a class="skip-link" href="#main">Skip to content</a>
+
+    <!-- Navigation -->
+    <header class="site-header" id="site-header">
+        <nav class="nav container" aria-label="Main">
+            <a class="nav-logo" href="#top" aria-label="Back to top">
+                <span class="nav-logo-mark" aria-hidden="true"></span>
+                <span class="nav-logo-text" data-bind="handle"></span>
+            </a>
+
+            <button class="nav-toggle" id="nav-toggle" type="button"
+                    aria-expanded="false" aria-controls="nav-menu" aria-label="Open menu">
+                <span class="nav-toggle-bar" aria-hidden="true"></span>
+            </button>
+
+            <div class="nav-menu" id="nav-menu">
+                <ul class="nav-links" id="nav-links" role="list"></ul>
+                <a class="btn btn-primary btn-sm nav-cta" href="#contact">Hire me</a>
             </div>
-        </div>
-    </div>
+        </nav>
+        <div class="scroll-progress" aria-hidden="true"><span id="scroll-progress-bar"></span></div>
+    </header>
 
-    <!-- Particle System Background -->
-    <div id="particle-canvas"></div>
-    
-    <!-- Custom Cursor Trail -->
-    <div id="cursor-trail"></div>
-
-    <!-- Floating Elements -->
-    <div class="floating-elements"></div>
-
-    <!-- Abstract Geometric Background -->
-    <div class="geometric-bg">
-        <div class="geo-shape geo-triangle"></div>
-        <div class="geo-shape geo-square"></div>
-        <div class="geo-shape geo-circle"></div>
-        <div class="geo-shape geo-hexagon"></div>
-    </div>
-
-    <div class="container">
-        <!-- Header Section -->
-        <header class="header fade-in">
-            <h1 class="name-title glitch-text" data-text="ALEX_DEVELOPER">
-                ALEX_DEVELOPER
-            </h1>
-            
-            <p class="subtitle typing-text">
-                { FULL-STACK PIXEL WIZARD }
-            </p>
-            
-            <p class="intro-text">
-                ▲ CRAFTING DIGITAL ADVENTURES WITH 8-BIT PRECISION ▲<br>
-                ► Ready to level up your next project? ◄<br>
-                ♦ Modern tech meets retro aesthetics ♦
-            </p>
-            
-            <div class="stats-bar">
-                <div class="stat-item">
-                    <span class="stat-label">XP_POINTS:</span>
-                    <span class="stat-value" data-count="25000">0</span>
+    <main id="main">
+        <!-- Hero -->
+        <section class="hero" id="top" aria-labelledby="hero-name">
+            <canvas class="hero-stars" id="hero-stars" aria-hidden="true"></canvas>
+            <div class="container hero-inner">
+                <div class="hero-grid">
+                    <div class="hero-content">
+                        <p class="hero-eyebrow" id="hero-eyebrow"></p>
+                        <h1 class="hero-name" id="hero-name" data-bind="name"></h1>
+                        <p class="hero-role" id="hero-role"></p>
+                        <p class="hero-tagline" id="hero-tagline"></p>
+                        <div class="hero-actions" id="hero-actions"></div>
+                    </div>
+                    <!-- Decorative arcade screen, generated from your data -->
+                    <div class="hero-visual" id="hero-visual" aria-hidden="true"></div>
                 </div>
-                <div class="stat-item">
-                    <span class="stat-label">PROJECTS:</span>
-                    <span class="stat-value" data-count="150">0</span>
-                </div>
-                <div class="stat-item">
-                    <span class="stat-label">COFFEE_CUPS:</span>
-                    <span class="stat-value" data-count="10000">0</span>
+                <dl class="stats" id="hero-stats"></dl>
+            </div>
+            <a class="hero-scroll" href="#about" aria-label="Scroll to content">
+                <span aria-hidden="true">▼</span>
+            </a>
+        </section>
+
+        <!-- Content sections are rendered from data.js. Empty sections are removed automatically. -->
+        <section class="section" id="about" data-section="about">
+            <div class="container">
+                <div class="about-grid">
+                    <div class="about-text prose" id="about-text"></div>
+                    <aside class="player-card reveal" id="player-card" aria-label="Profile summary"></aside>
                 </div>
             </div>
-            
-            <nav class="nav">
-                <a href="#about" class="nav-button">
-                    <span class="button-icon">🎮</span>
-                    ABOUT
-                </a>
-                <a href="#skills" class="nav-button">
-                    <span class="button-icon">⚡</span>
-                    SKILLS
-                </a>
-                <a href="#projects" class="nav-button">
-                    <span class="button-icon">🏆</span>
-                    PROJECTS
-                </a>
-                <a href="#contact" class="nav-button">
-                    <span class="button-icon">📡</span>
-                    CONTACT
-                </a>
-            </nav>
-        </header>
+        </section>
 
-        <!-- About Section -->
-        <section id="about" class="section fade-in">
-            <h2 class="section-title">ABOUT_ME.EXE</h2>
-            <div class="about-content">
-                <div>
-                    <p style="font-size: 0.85rem; line-height: 2.2; margin-bottom: 32px; color: var(--pixel-white);">
-                        ► HELLO_WORLD! I'm a passionate developer who treats code like digital art.<br><br>
-                        ► With 5+ years in the pixel realm, I craft applications that blend retro charm with cutting-edge tech.<br><br>
-                        ► When not debugging, you'll find me exploring new frameworks or playing classic arcade games for inspiration.
-                    </p>
-                    
-                    <div style="margin-top: 40px; padding: 24px; background: var(--dark-gray); border: 4px solid var(--pixel-green); box-shadow: 0 0 16px var(--glow-green);">
-                        <div style="color: var(--pixel-green); font-size: 0.8rem; margin-bottom: 16px;">
-                            >> STATUS: AVAILABLE FOR ADVENTURES
+        <section class="section" id="skills" data-section="skills">
+            <div class="container">
+                <div class="skills-grid" id="skills-grid"></div>
+            </div>
+        </section>
+
+        <section class="section" id="experience" data-section="experience">
+            <div class="container">
+                <ol class="timeline" id="timeline" role="list"></ol>
+                <div class="more-wrap" id="experience-more"></div>
+            </div>
+        </section>
+
+        <section class="section" id="projects" data-section="projects">
+            <div class="container">
+                <div class="filters" id="project-filters" role="group" aria-label="Filter projects"></div>
+                <div class="projects-grid" id="projects-grid" aria-live="polite"></div>
+                <div class="more-wrap" id="projects-more"></div>
+            </div>
+        </section>
+
+        <section class="section" id="contact" data-section="contact">
+            <div class="container">
+                <div class="contact-grid">
+                    <div class="contact-intro">
+                        <h3 class="contact-heading" id="contact-heading"></h3>
+                        <p class="contact-text" id="contact-text"></p>
+                        <ul class="contact-list" id="contact-list" role="list"></ul>
+                    </div>
+
+                    <form class="contact-form reveal" id="contact-form" novalidate>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label class="form-label" for="cf-name">Player_name</label>
+                                <input class="form-input" type="text" id="cf-name" name="name"
+                                       autocomplete="name" placeholder="Your name" required>
+                                <p class="form-error" id="cf-name-error" aria-live="polite"></p>
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label" for="cf-email">Email_address</label>
+                                <input class="form-input" type="email" id="cf-email" name="email"
+                                       autocomplete="email" placeholder="you@example.com" required>
+                                <p class="form-error" id="cf-email-error" aria-live="polite"></p>
+                            </div>
                         </div>
-                        <div style="color: var(--pixel-cyan); font-size: 0.7rem; margin-bottom: 16px;">
-                            >> LOCATION: REMOTE / SAN_FRANCISCO
+                        <div class="form-group">
+                            <label class="form-label" for="cf-type">Quest_type</label>
+                            <div class="select-wrap">
+                                <select class="form-input" id="cf-type" name="type"></select>
+                            </div>
                         </div>
-                        <div style="color: var(--pixel-yellow); font-size: 0.7rem;">
-                            >> LEVEL: SENIOR_DEVELOPER
+                        <div class="form-group">
+                            <label class="form-label" for="cf-message">Message</label>
+                            <textarea class="form-input form-textarea" id="cf-message" name="message" rows="6"
+                                      placeholder="Tell me about your project, timeline and budget…" required minlength="10"></textarea>
+                            <p class="form-error" id="cf-message-error" aria-live="polite"></p>
                         </div>
-                    </div>
-                </div>
-                
-                <div class="avatar-container">
-                    <div class="avatar"></div>
-                </div>
-            </div>
-        </section>
-
-        <!-- Skills Section -->
-        <section id="skills" class="section fade-in">
-            <h2 class="section-title">SKILL_TREE.JSON</h2>
-            <div class="skills-grid">
-                <div class="skill-card">
-                    <span class="skill-icon">⚛️</span>
-                    <div class="skill-name">REACT.JS</div>
-                    <div class="skill-level">
-                        <div class="skill-progress" style="width: 92%;"></div>
-                    </div>
-                </div>
-                
-                <div class="skill-card">
-                    <span class="skill-icon">📘</span>
-                    <div class="skill-name">TYPESCRIPT</div>
-                    <div class="skill-level">
-                        <div class="skill-progress" style="width: 88%;"></div>
-                    </div>
-                </div>
-                
-                <div class="skill-card">
-                    <span class="skill-icon">🟩</span>
-                    <div class="skill-name">NODE.JS</div>
-                    <div class="skill-level">
-                        <div class="skill-progress" style="width: 85%;"></div>
-                    </div>
-                </div>
-                
-                <div class="skill-card">
-                    <span class="skill-icon">🐍</span>
-                    <div class="skill-name">PYTHON</div>
-                    <div class="skill-level">
-                        <div class="skill-progress" style="width: 82%;"></div>
-                    </div>
-                </div>
-                
-                <div class="skill-card">
-                    <span class="skill-icon">🎨</span>
-                    <div class="skill-name">CSS/SASS</div>
-                    <div class="skill-level">
-                        <div class="skill-progress" style="width: 95%;"></div>
-                    </div>
-                </div>
-                
-                <div class="skill-card">
-                    <span class="skill-icon">☁️</span>
-                    <div class="skill-name">AWS_CLOUD</div>
-                    <div class="skill-level">
-                        <div class="skill-progress" style="width: 78%;"></div>
-                    </div>
-                </div>
-                
-                <div class="skill-card">
-                    <span class="skill-icon">🗄️</span>
-                    <div class="skill-name">POSTGRESQL</div>
-                    <div class="skill-level">
-                        <div class="skill-progress" style="width: 86%;"></div>
-                    </div>
-                </div>
-                
-                <div class="skill-card">
-                    <span class="skill-icon">🐳</span>
-                    <div class="skill-name">DOCKER</div>
-                    <div class="skill-level">
-                        <div class="skill-progress" style="width: 80%;"></div>
-                    </div>
+                        <!-- Honeypot field to catch bots (keep hidden) -->
+                        <input type="text" name="_gotcha" class="hp-field" tabindex="-1" autocomplete="off" aria-hidden="true">
+                        <div class="form-footer">
+                            <button type="submit" class="btn btn-primary btn-lg" id="cf-submit">
+                                <span class="btn-label">Send message</span>
+                                <span aria-hidden="true">▶</span>
+                            </button>
+                            <p class="form-status" id="form-status" role="status" aria-live="polite"></p>
+                        </div>
+                    </form>
                 </div>
             </div>
         </section>
-
-        <!-- Projects Section -->
-        <section id="projects" class="section fade-in">
-            <h2 class="section-title">PROJECT_SHOWCASE.DIR</h2>
-            <div class="projects-grid">
-                <div class="project-card">
-                    <h3 class="project-title">🎮 RETRO_GAME_HUB</h3>
-                    <p class="project-description">
-                        Full-stack gaming platform featuring classic arcade games, user authentication, 
-                        high scores, and real-time multiplayer functionality. Modern tech with authentic 8-bit vibes.
-                    </p>
-                    <div class="project-tech">
-                        <span class="tech-tag">REACT</span>
-                        <span class="tech-tag">SOCKET.IO</span>
-                        <span class="tech-tag">NODE.JS</span>
-                        <span class="tech-tag">MONGODB</span>
-                        <span class="tech-tag">CANVAS</span>
-                    </div>
-                    <div class="project-links">
-                        <a href="#" class="project-link">DEMO</a>
-                        <a href="#" class="project-link">CODE</a>
-                    </div>
-                </div>
-                
-                <div class="project-card">
-                    <h3 class="project-title">📊 PIXEL_ANALYTICS</h3>
-                    <p class="project-description">
-                        Interactive analytics dashboard with real-time data visualization, custom pixel-art 
-                        charts, and retro-themed UI components. Responsive design with modern accessibility.
-                    </p>
-                    <div class="project-tech">
-                        <span class="tech-tag">NEXT.JS</span>
-                        <span class="tech-tag">D3.JS</span>
-                        <span class="tech-tag">TYPESCRIPT</span>
-                        <span class="tech-tag">POSTGRESQL</span>
-                        <span class="tech-tag">VERCEL</span>
-                    </div>
-                    <div class="project-links">
-                        <a href="#" class="project-link">DEMO</a>
-                        <a href="#" class="project-link">CODE</a>
-                    </div>
-                </div>
-                
-                <div class="project-card">
-                    <h3 class="project-title">🤖 AI_CHATBOT.PY</h3>
-                    <p class="project-description">
-                        Intelligent chatbot with natural language processing and 8-bit personality. 
-                        Deployed as microservice with Docker and comprehensive CI/CD pipeline.
-                    </p>
-                    <div class="project-tech">
-                        <span class="tech-tag">PYTHON</span>
-                        <span class="tech-tag">TENSORFLOW</span>
-                        <span class="tech-tag">FASTAPI</span>
-                        <span class="tech-tag">DOCKER</span>
-                        <span class="tech-tag">AWS</span>
-                    </div>
-                    <div class="project-links">
-                        <a href="#" class="project-link">DEMO</a>
-                        <a href="#" class="project-link">CODE</a>
-                    </div>
-                </div>
-
-                <div class="project-card">
-                    <h3 class="project-title">🛒 COMMERCE_ENGINE</h3>
-                    <p class="project-description">
-                        Modern e-commerce platform with real-time inventory, payment processing, 
-                        and pixel-perfect admin dashboard. Optimized for performance across all devices.
-                    </p>
-                    <div class="project-tech">
-                        <span class="tech-tag">VUE.JS</span>
-                        <span class="tech-tag">STRIPE</span>
-                        <span class="tech-tag">EXPRESS</span>
-                        <span class="tech-tag">REDIS</span>
-                        <span class="tech-tag">NGINX</span>
-                    </div>
-                    <div class="project-links">
-                        <a href="#" class="project-link">DEMO</a>
-                        <a href="#" class="project-link">CODE</a>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- Contact Section -->
-        <section id="contact" class="section fade-in">
-            <h2 class="section-title">CONTACT_FORM.PHP</h2>
-            <p style="font-size: 0.85rem; margin-bottom: 40px; text-align: center; color: var(--pixel-white); line-height: 2;">
-                ► Ready to start your next digital adventure? ◄<br>
-                ♦ Drop me a message and let's create something amazing! ♦
-            </p>
-            
-            <form class="contact-form">
-                <div class="form-group">
-                    <label class="form-label" for="name">PLAYER_NAME:</label>
-                    <input type="text" id="name" class="form-input" placeholder="Enter your name..." required>
-                </div>
-                
-                <div class="form-group">
-                    <label class="form-label" for="email">EMAIL_ADDRESS:</label>
-                    <input type="email" id="email" class="form-input" placeholder="player@example.com" required>
-                </div>
-                
-                <div class="form-group">
-                    <label class="form-label" for="project">PROJECT_TYPE:</label>
-                    <select id="project" class="form-input">
-                        <option>WEB_APPLICATION</option>
-                        <option>MOBILE_APP</option>
-                        <option>E_COMMERCE_SITE</option>
-                        <option>API_DEVELOPMENT</option>
-                        <option>UI_UX_DESIGN</option>
-                        <option>CUSTOM_SOLUTION</option>
-                        <option>JUST_SAYING_HI</option>
-                    </select>
-                </div>
-                
-                <div class="form-group">
-                    <label class="form-label" for="message">MESSAGE_CONTENT:</label>
-                    <textarea id="message" class="form-textarea" rows="6" 
-                              placeholder="Tell me about your awesome project idea..." required></textarea>
-                </div>
-                
-                <button type="submit" class="submit-button">SEND_MESSAGE()</button>
-            </form>
-        </section>
-    </div>
+    </main>
 
     <!-- Footer -->
     <footer class="footer">
-        <div class="social-links">
-            <a href="mailto:alex@example.com" class="social-link" title="Email">📧</a>
-            <a href="https://linkedin.com/in/alexdev" class="social-link" title="LinkedIn">💼</a>
-            <a href="https://github.com/alexdev" class="social-link" title="GitHub">🐙</a>
-            <a href="https://twitter.com/alexdev" class="social-link" title="Twitter">🐦</a>
-            <a href="https://codepen.io/alexdev" class="social-link" title="CodePen">✏️</a>
-        </div>
-        
-        <div style="margin-bottom: 24px;">
-            <p style="font-size: 0.8rem; margin-bottom: 16px; color: var(--pixel-green);">
-                © 2025 ALEX_DEVELOPER - CRAFTED WITH ❤️ AND LOTS OF ☕
-            </p>
-            <p style="font-size: 0.7rem; color: var(--pixel-cyan); margin-bottom: 16px;">
-                BUILT WITH VANILLA HTML, CSS & JAVASCRIPT
-            </p>
-            <p style="font-size: 0.6rem; color: var(--pixel-yellow);">
-                >> GAME_OVER? PRESS F5 TO CONTINUE...
-            </p>
-        </div>
-        
-        <div style="border-top: 2px solid var(--pixel-green); padding-top: 16px;">
-            <p style="font-size: 0.6rem; color: var(--pixel-white); opacity: 0.7;">
-                ▲ ► ▼ ◄ [SELECT] [START] ▲ ► ▼ ◄
-            </p>
+        <div class="container footer-inner">
+            <ul class="socials" id="footer-socials" role="list" aria-label="Social links"></ul>
+            <p class="footer-copy" id="footer-copy"></p>
+            <p class="footer-note" id="footer-note"></p>
+            <div class="footer-bottom">
+                <span class="insert-coin" aria-hidden="true">Insert coin to continue</span>
+                <a class="back-to-top" href="#top">Back to top <span aria-hidden="true">▲</span></a>
+            </div>
         </div>
     </footer>
 
-    <!-- External JavaScript -->
+    <div class="toast-region" id="toast-region" aria-live="polite"></div>
+
+    <noscript>
+        <div class="noscript">This portfolio needs JavaScript enabled to display its content.</div>
+    </noscript>
+
+    <!-- Your content first, then the engine that renders it -->
+    <script src="data.js"></script>
     <script src="script.js"></script>
 </body>
 </html>

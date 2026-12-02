@@ -16,7 +16,7 @@
 
 ## 🚀 **GAME_STATUS: READY_TO_PLAY!**
 
-Welcome to the most **rad** 8-bit developer portfolio template! This isn't just another boring portfolio - it's a **pixel-perfect arcade experience** that showcases your skills with retro flair and modern functionality.
+Welcome to the most **rad** 8-bit **game developer** portfolio template! This isn't just another boring portfolio - it's a **pixel-perfect arcade experience** that showcases your games and skills with retro flair and modern functionality. **Edit one file, press start, done.**
 
 ### 🎯 **DEMO & PREVIEW**
 
@@ -28,45 +28,63 @@ Welcome to the most **rad** 8-bit developer portfolio template! This isn't just 
 
 ### 🏠 **Hero Section - Game Start Screen**
 ![Hero Section](hero.png)
-*The epic opening screen with animated pixels, glitch effects, and retro vibes*
+*Your name in big pixels, a typing role line, a live arcade screen and stats that count up*
 
-### 👨‍💻 **About Section - Player Stats**  
+### 👨‍💻 **About Section - Player Card**
 ![About Section](about.png)
-*Get to know the developer with 8-bit charm and animated counters*
+*Your story next to a P1 player card with a pixel avatar (or your photo)*
+
+### ⚡ **Skill Tree**
+![Skills Section](skills.png)
+*Skills grouped into categories with 10-block level meters*
+
+### 🏆 **Game Library**
+![Projects Section](projects.png)
+*Filterable game cards, each with an auto-generated pixel landscape cover (or your own screenshot)*
 
 ### 🎮 **Footer - Game Over Screen**
-![Footer Section](footer.png)  
-*Retro-styled footer with social links and arcade aesthetics*
+![Footer Section](footer.png)
+*Pixel-icon social links and the classic INSERT COIN*
+
+### 📱 **Mobile - Handheld Mode**
+<img src="mobile.png" alt="Mobile view" width="300">
 
 ---
 
 ## ⚡ **POWER-UPS_&_FEATURES**
 
-### 🎨 **Visual Effects**
-- ✨ **Pixel-perfect animations** - Floating elements and particle systems
-- 🌈 **Neon glow effects** - Authentic 8-bit color palette
-- 📱 **Responsive design** - Plays great on all screen sizes
-- 🎭 **Abstract geometric backgrounds** - Dynamic visual elements
-- ⚡ **Smooth transitions** - Buttery 60fps animations
+### 💾 **One Save File**
+- 📝 **All content lives in `data.js`** - name, roles, stats, skills, experience, games, socials
+- 📈 **Scales with you** - 1 job or 20, 2 games or 50: lists just grow, with *Show more* buttons
+- 🧹 **Empty = gone** - delete a section's data and the section *and* its nav link disappear
+- 🔢 **Auto-numbered sections** - `01 // about_me.exe`, `02 // skill_tree.json`... always in order
+- 🎨 **One-line theming** - set `theme.accent` and button text auto-switches dark/light for contrast
 
-### 🎮 **Interactive Elements**  
-- 🖱️ **Custom cursor trails** - Follow your mouse with pixel magic
-- 📊 **Animated counters** - Watch your stats level up in real-time
-- 🎯 **Scroll animations** - Elements appear as you explore
-- 🔥 **Hover effects** - Every button feels like a game controller
-- 🎵 **Sound-ready** - Built to integrate audio effects
+### 🎨 **Visual Effects**
+- 🕹️ **Arcade screen hero** - CRT scanlines, a pixel hero sprite, HUD and blinking PRESS START
+- 🌌 **Pixel starfield** - a canvas that pauses when off-screen to save battery
+- 🏔️ **Generated pixel covers** - every game without a screenshot gets its own unique landscape
+- ⚡ **Glitch title** - RGB-split glitch on load and on hover
+- 📦 **Hard pixel shadows** - buttons that *press down* like real arcade buttons
+
+### 🎮 **Interactive Elements**
+- 🧭 **Sticky nav** with active-section highlight and an XP-bar scroll progress line
+- 📱 **Mobile menu** - full-screen, closes on tap, Escape or outside click
+- 🗂️ **Game filters** - category chips appear automatically when you have 2+ categories
+- 📊 **Animated counters** & **level meters** that power up as you scroll
+- 📨 **A contact form that actually works** - opens the visitor's email app, or posts to Formspree (or any JSON endpoint)
+- 📋 **Copy-email button** and friendly toasts
 
 ### 🛠️ **Technical Specs**
-- 📱 **Mobile-first responsive design**
-- ⚡ **Vanilla JavaScript** - No framework dependencies
-- 🎨 **Pure CSS animations** - Hardware accelerated
-- 🔧 **Easy customization** - Well-documented code
-- 🚀 **Fast loading** - Optimized for performance
+- ⚡ **Vanilla HTML, CSS & JS** - no frameworks, no build step, works straight from `index.html`
+- ♿ **Accessible** - semantic HTML, skip link, keyboard focus styles, ARIA labels, `prefers-reduced-motion` support
+- 👀 **Readable** - pixel font for headings, crisp mono font for reading; every text colour passes WCAG AA (4.5:1+)
+- 🚀 **Fast** - no loading screen, no per-frame DOM thrashing, lazy images, passive scroll listeners
+- 🔒 **Safe** - all data is HTML-escaped before rendering
 
 ### 🎊 **Easter Eggs**
 - 🕹️ **Konami Code support** - Try: ↑↑↓↓←→←→BA
 - 🌈 **Rainbow mode** - Hidden visual surprises
-- 🎮 **Retro sound effects ready** - Just add your audio files
 
 ---
 
@@ -94,28 +112,43 @@ cd 8Bit-Portfolio-Template
 
 ## 🔧 **CUSTOMIZATION_GUIDE**
 
-### **🎨 Colors & Theme**
-Edit the CSS variables in `style.css`:
-```css
-:root {
-    --primary-neon: #00ff41;      /* Classic Matrix green */
-    --secondary-cyan: #00d4ff;    /* Electric blue */
-    --accent-magenta: #ff0080;    /* Hot pink */
-    --warning-amber: #ffb000;     /* Arcade yellow */
-    /* Add your own colors! */
-}
+### **💾 Step 1: Edit `data.js` (that's it, really)**
+Everything on the page comes from one file. Open `data.js`, replace the dummy data and refresh:
+```js
+window.PORTFOLIO = {
+  profile: {
+    name: "Your Name",
+    handle: "YOUR_NAME",                 // logo in the nav bar
+    roles: ["Game Developer", "Tech Artist"],
+    email: "you@example.com",
+    avatar: "",                          // "images/me.png" or leave empty for the pixel avatar
+  },
+  stats:      [{ label: "Games shipped", value: 9 }],
+  skills:     [{ category: "Engines", items: [{ name: "Unity", level: 90 }] }],
+  experience: [{ role: "Gameplay Programmer", company: "Studio", start: "2023", end: "" }],
+  projects:   [{ title: "My Game", category: "Game Jam", links: [{ label: "Play", url: "https://..." }] }],
+  socials:    [{ label: "itch.io", url: "https://you.itch.io", icon: "itch" }],
+};
 ```
 
-### **📝 Content Updates**
-1. **Personal Info**: Update `index.html` with your details
-2. **Skills**: Modify the skills section with your technologies  
-3. **Projects**: Replace with your awesome creations
-4. **Contact**: Add your social media and contact information
+### **🎨 Colors & Theme**
+Pick your power-up colour in `data.js`:
+```js
+theme: { accent: "#4dff88" }   // try #5ad8ff · #ffd447 · #ff6bb0
+```
+Want to go deeper? All colours, fonts and spacing are CSS variables at the top of `style.css`.
 
-### **🖼️ Images**
-- Replace `hero.png`, `about.png`, `footer.png` with your screenshots
-- Add your project images to showcase your work
-- Optimize images for web (WebP recommended)
+### **📝 Handy Tricks**
+- ✍️ Text supports `**bold**` and `[links](https://...)`
+- 🏷️ Skills without a `level` show as tags instead of meters
+- ⭐ `featured: true` pins a game to the top with a badge
+- 🖼️ Add `image: "images/my-game.png"` to use a real screenshot as a game cover
+- 🔗 Social icons built in: `github`, `itch`, `discord`, `linkedin`, `x`, `youtube`, `instagram`, `codepen`, `email`, `website`, `resume` - anything else shows its first letter
+- 🙈 Hide a section by emptying it (`experience: []`), tweak *Show more* limits in `settings`
+- 📨 Paste a [Formspree](https://formspree.io) URL into `contact.formEndpoint` for in-page form sending
+
+### **🔍 SEO & Link Previews**
+Update the `<title>` and `<meta>` tags at the top of `index.html` too - search engines read those before any JavaScript runs.
 
 ---
 
@@ -123,12 +156,11 @@ Edit the CSS variables in `style.css`:
 
 ```
 8Bit-Portfolio-Template/
-├── 🏠 index.html          # Main HTML structure
-├── 🎨 style.css           # All the visual magic  
-├── ⚡ script.js           # Interactive features
-├── 📸 hero.png            # Hero section screenshot
-├── 📸 about.png           # About section screenshot  
-├── 📸 footer.png          # Footer section screenshot
+├── 💾 data.js             # YOUR CONTENT - the only file you need to edit
+├── 🏠 index.html          # Page structure + SEO meta tags
+├── 🎨 style.css           # All the visual magic (design tokens up top)
+├── ⚡ script.js           # The engine that renders data.js & runs interactions
+├── 📸 *.png               # README screenshots
 └── 📖 README.md           # You are here!
 ```
 
@@ -191,7 +223,7 @@ MIT License - Feel free to use, modify, and distribute!
 **Can you add these features?**
 - 🔊 8-bit background music toggle
 - 🏆 Achievement system for visitors  
-- 🎨 Theme switcher (different arcade styles)
+- 🎨 Theme switcher for visitors (the accent colour is already one line in `data.js`!)
 - 📱 PWA support for mobile installation
 - 🌙 Dark/Light mode toggle (keeping the retro feel)
 
